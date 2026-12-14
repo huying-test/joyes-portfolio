@@ -1,0 +1,15 @@
+body.lingmeichen-page{--accent:#edff4a;background:radial-gradient(ellipse 50% 30% at 50% -8%,#9c8d3c42,transparent 90%),radial-gradient(ellipse 42% 30% at 100% 110%,#783f643d,transparent 90%),repeating-linear-gradient(90deg,transparent 0,transparent calc(100vw / 12 - 1px),#d7c6aa0b calc(100vw / 12 - 1px),#d7c6aa0b calc(100vw / 12)),#111116;background-attachment:fixed}
+.lingmeichen-page .ink-highlight{color:#edff4a}.lingmeichen-page .ink-highlight:before{outline-color:#edff4a55;background:#edff4a0d}.lingmeichen-page .ink-highlight:after{background:#edff4a;box-shadow:0 0 12px #edff4a22}
+.lingmeichen-page .project-grid{border-color:#d9cda73d;background:#17171eb8}
+.lingmeichen-page .project-grid[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr));width:100%}
+.lingmeichen-page .project-card,.lingmeichen-page .project-card:nth-child(even),.lingmeichen-page .grid-kicker{border-color:#d9cda72b}
+.lingmeichen-page .project-heading h2{font-size:17px;line-height:1.45}
+.lingmeichen-page .selection-ring{stroke:#edff4a;filter:none}.lingmeichen-page .grid-cta{color:#edff4a;font-size:10px}
+.lingmeichen-page .project-card:hover{background:#edff4a05}
+.lingmeichen-page .project-card:first-child .cover img{object-fit:cover}
+.lingmeichen-page .ability-filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lingmeichen-page .ability-filters button:hover,.lingmeichen-page .ability-filters button[aria-pressed=true],.lingmeichen-page .case-abilities button:hover,.lingmeichen-page .case-abilities button[aria-current],.lingmeichen-page .topbar nav a:hover,.lingmeichen-page .rail a[aria-current]{color:#edff4a}
+.lingmeichen-page .ability-filters button[aria-pressed=true]:after,.lingmeichen-page .case-abilities button:after,.lingmeichen-page .topbar>nav a:after{background:#edff4a;box-shadow:none}
+.lingmeichen-page .topbar nav a:before{filter:hue-rotate(-105deg)}
+@media(max-width:900px){.lingmeichen-page .project-grid[data-count="5"]{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(190px,33.333%);overflow-x:auto}}
+@media(max-width:600px){.lingmeichen-page .ability-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.lingmeichen-page .project-grid[data-count="5"]{grid-auto-columns:80%}}

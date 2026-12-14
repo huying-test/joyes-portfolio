@@ -1,0 +1,59 @@
+/* Shared type and neon brand palette for both directory levels. */
+@font-face{font-family:NeonSans;src:url(assets/geometric.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:CNThin;src:local('Microsoft YaHei Light'),local('Microsoft YaHei UI Light');font-weight:300;font-display:swap}
+@font-face{font-family:CNRegular;src:local('Microsoft YaHei'),local('Microsoft YaHei UI');font-weight:400 500;font-display:swap}
+@font-face{font-family:CNBold;src:local('Microsoft YaHei Bold'),local('Microsoft YaHei UI Bold');font-weight:600 900;font-display:swap}
+.catalog,body.neon-skg{--paper:#030508;--ink:#eff4fc;--blue:#548fff;--accent:#2fd2c3;--line:#b3caff29;--muted:#99a6b9;color:var(--ink);font-family:NeonSans,CNRegular,'Microsoft YaHei',sans-serif;font-weight:400;background:#030508}
+.catalog .sheet,body.neon-skg{background:radial-gradient(ellipse 52% 30% at 45% -8%,#246ee358,transparent 90%),radial-gradient(ellipse 40% 23% at 0 -5%,#6042d449,transparent 85%),radial-gradient(ellipse 45% 27% at 50% 112%,#1684c85c,transparent 90%),radial-gradient(ellipse 32% 25% at 100% 104%,#5937cf49,transparent 90%),repeating-linear-gradient(90deg,transparent 0,transparent calc(100vw / 12 - 1px),#c6d7ff09 calc(100vw / 12 - 1px),#c6d7ff09 calc(100vw / 12)),#030508}
+.catalog.is-switching .catalog-stage{background:#030508}
+.catalog:after,body.neon-skg:before{background:url(assets/grain.png);opacity:.025;mix-blend-mode:screen}
+.catalog .masthead,.catalog footer,.neon-skg .topbar,.neon-skg .overview-footer{color:#a6b2c6;font-family:NeonSans,CNThin,'Microsoft YaHei',sans-serif;font-weight:300}
+.catalog .masthead>span,.neon-skg .signature{font-family:NeonSans,CNRegular,sans-serif;font-size:17px;font-weight:400;color:#edf4ff}
+.catalog .hand,.neon-skg .hand{font-family:NeonSans,CNBold,'Microsoft YaHei',sans-serif;font-size:clamp(36px,3.7vw,54px);font-weight:600;line-height:1.13;letter-spacing:-.045em;transform:none;color:#eff4fc;margin-bottom:24px}
+.catalog .intro h1,.catalog .intro h2,.neon-skg h1{font-family:CNRegular,'Microsoft YaHei',sans-serif;font-weight:500;font-size:21px;line-height:1.6;letter-spacing:.05em;color:#c7d1df}
+.catalog .intro h1>span,.catalog .intro h2>span,.neon-skg h1>span{transform:none}
+.catalog .ink-highlight,.neon-skg .ink-highlight{color:#2fd2c3}
+.catalog .ink-highlight:before,.neon-skg .ink-highlight:before{top:17%;bottom:0;background:#2fd2c312;outline:1px solid #2fd2c35c;clip-path:none}
+.catalog .ink-highlight:after,.neon-skg .ink-highlight:after{left:0;right:0;bottom:-3%;height:2px;background:#2fd2c3;clip-path:none;transform:none;box-shadow:0 0 12px #2fd2c355}
+.catalog .calendar,.neon-skg .project-grid{border-color:#a2bce434;background:#0a101bb3}
+.catalog .cell,.catalog .cell .eyebrow,.neon-skg .project-card+.project-card,.neon-skg .grid-kicker{border-color:#a2bce42b}
+.catalog .cell .eyebrow,.neon-skg .grid-kicker{font:300 10px/1.5 NeonSans,CNThin,'Microsoft YaHei',sans-serif;color:#93a3bb}
+.catalog .number,.neon-skg .project-index{font-family:NeonSans,sans-serif;font-weight:200;color:#f0f5ff;letter-spacing:-.065em}
+.catalog .name,.catalog .capabilities .name,.neon-skg h2{font-family:NeonSans,CNBold,'Microsoft YaHei',sans-serif;font-weight:600;transform:none;letter-spacing:-.025em;color:#f0f5ff}
+.catalog .company-sub,.catalog .industry,.neon-skg .company-meta,.neon-skg .project-sub{font-family:NeonSans,CNThin,'Microsoft YaHei',sans-serif;font-weight:300;transform:none;letter-spacing:0;color:#9dabc1}
+.catalog .company-sub{font-size:13px}.catalog .industry{font-size:11px}
+.catalog .cell .cta,.neon-skg .grid-cta{font-family:CNRegular,'Microsoft YaHei',sans-serif;font-size:11px;font-weight:400;letter-spacing:0}
+.catalog .companies .cell:nth-child(1){--accent:#2fd2c3!important}.catalog .companies .cell:nth-child(2){--accent:#548fff!important}.catalog .companies .cell:nth-child(3){--accent:#edff4a!important}
+.catalog #abilities .cell:nth-child(1){--accent:#ff66ca!important}.catalog #abilities .cell:nth-child(2){--accent:#2df5ab!important}.catalog #abilities .cell:nth-child(3){--accent:#53dbff!important}.catalog #abilities .cell:nth-child(4){--accent:#edff4a!important}.catalog #abilities .cell:nth-child(5){--accent:#ff8e78!important}
+.catalog .cell .circle{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent),transparent 65%))}
+.catalog #abilities .sparkle{stroke:#53dbff}.catalog #abilities .pencil-marks{stroke:#edff4a}.catalog #abilities .directory-arrow{stroke:#ff66ca}
+.catalog dialog{color:#edf4ff;background:#0d1421;border-color:#a2bce434}.catalog .dialog-top h2{font-family:NeonSans,CNBold,'Microsoft YaHei',sans-serif;font-weight:700}.catalog .project,.catalog .project small,.catalog .close,.catalog .dialog-top p,.catalog .dialog-note{font-family:NeonSans,CNRegular,'Microsoft YaHei',sans-serif}.catalog .project small,.catalog .dialog-top p{color:#9dabc1}
+body.neon-skg{min-height:100svh;background-attachment:fixed}.neon-skg .overview{gap:38px}.neon-skg .company-meta{font-size:11px;margin-top:14px}.neon-skg .zh-title{font-family:CNBold,'Microsoft YaHei',sans-serif;font-weight:600;font-size:20px;letter-spacing:0}.neon-skg .selection-ring{stroke:#2fd2c3;filter:drop-shadow(0 0 3px #2fd2c333)}.neon-skg .grid-cta{color:#2fd2c3}.neon-skg .project-card:hover{background:#2fd2c305}.neon-skg .cover{outline:1px solid #a2bce41a}.neon-skg .rail a:hover,.neon-skg .rail a[aria-current],.neon-skg .topbar nav a:hover{color:#2fd2c3}
+.neon-skg .topbar{position:relative}
+/* Explicitly cover the pinned directory stage as well as its two sheets. */
+#work.catalog{--paper:#030508;--ink:#eff4fc;--blue:#cfff3b;--line:#b6c2d529;background:#030508;color:#eff4fc}
+#work.catalog.is-switching .catalog-stage{background:#171b22}
+#work.catalog .sheet,body.neon-directory .sheet{isolation:isolate;background:radial-gradient(ellipse 65% 55% at 8% 0%,#36556230,transparent 85%),radial-gradient(ellipse 55% 50% at 100% 105%,#47446428,transparent 90%),repeating-linear-gradient(90deg,transparent 0,transparent calc(100vw / 12 - 1px),#c6d7ff09 calc(100vw / 12 - 1px),#c6d7ff09 calc(100vw / 12)),linear-gradient(135deg,#171c23,#10151c 55%,#1a1e28)}
+#work.catalog .sheet:before,body.neon-directory .sheet:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(assets/grain.png);opacity:.11;mix-blend-mode:soft-light}
+#work.catalog .ink-highlight,body.neon-directory .ink-highlight{color:#ead66a}
+#work.catalog .ink-highlight:before,body.neon-directory .ink-highlight:before{background:#ead66a14;outline-color:#ead66a52}
+#work.catalog .ink-highlight:after,body.neon-directory .ink-highlight:after{background:#ead66a;box-shadow:0 0 12px #ead66a30}
+#work.catalog .calendar,body.neon-directory .calendar{background:#0c1119b8;border-color:#bac7df30}
+#work.catalog .cell .eyebrow,body.neon-directory .cell .eyebrow{color:#9ba6b8}
+#work.catalog .cell:hover .number,#work.catalog .cell:focus-visible .number,body.neon-directory .cell:hover .number{color:var(--accent)}
+#work.catalog .masthead a:hover,#work.catalog footer a:hover{color:#cfff3b}
+.neon-skg.case-open .topbar nav{position:absolute;left:50%;transform:translateX(-50%);gap:38px}
+.neon-skg .topbar nav a{position:relative}
+.neon-skg .topbar nav a:before{content:'';position:absolute;left:-14px;top:11px;width:11px;height:13px;background:#2fd2c3;clip-path:polygon(47% 0,60% 36%,100% 47%,62% 60%,51% 100%,39% 62%,0 51%,36% 39%);opacity:0;transform:translateY(3px) scale(.6);transition:opacity .2s,transform .25s}
+.neon-skg .topbar nav a:after{content:'';position:absolute;left:4px;right:4px;bottom:6px;height:3px;background:#2fd2c3;clip-path:polygon(0 44%,78% 0,100% 29%,88% 74%,18% 100%,2% 83%);opacity:0;transform:scaleX(.25);transform-origin:left;transition:opacity .2s,transform .25s}
+.neon-skg .topbar nav a:hover:before,.neon-skg .topbar nav a:focus-visible:before{opacity:1;transform:none}
+.neon-skg .topbar nav a:hover:after,.neon-skg .topbar nav a:focus-visible:after{opacity:.85;transform:scaleX(1)}
+@media(max-width:700px){.catalog .hand,.neon-skg .hand{font-size:34px;letter-spacing:-.04em}.catalog .intro h1,.catalog .intro h2,.neon-skg h1{font-size:18px}.catalog .capabilities .name{font-size:17px}.neon-skg h2{font-size:18px}.neon-skg .zh-title{font-size:17px}.neon-skg .company-meta{font-size:10px}.neon-skg.case-open .topbar nav{left:auto;right:18px;transform:none;gap:22px}.neon-skg .topbar nav a:before{left:-10px;width:8px;height:10px}}
+
+/* Different pencil-like ornaments for each navigation destination. */
+.neon-skg .topbar nav a:before{background:none;clip-path:none;width:23px;height:23px;left:-27px;top:8px;background-size:contain;background-repeat:no-repeat;transform:translateY(3px) rotate(-12deg) scale(.7)}
+.neon-skg .topbar nav a[data-overview]:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cpath%20d%3D%22M19%2016C8%200%202%2014%2013%2020C-3%2024%209%2036%2018%2025C14%2042%2031%2037%2025%2025C40%2033%2042%2017%2028%2019C40%206%2023-1%2022%2014C22%2016%2021%2017%2019%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%232fd2c3%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+.neon-skg .topbar nav a[href="index.html#experience"]:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2045%2040%22%3E%3Cpath%20d%3D%22M36%206C44%2021%2026%2032%2019%2023C12%2013%2024%206%2028%2015C33%2029%2019%2037%207%2031M7%2031L12%2022M7%2031L18%2033%22%20fill%3D%22none%22%20stroke%3D%22%232fd2c3%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");width:28px;left:-30px}
+.neon-skg .topbar nav a:after{display:none}
+.neon-skg.case-open .topbar nav{gap:48px}
+@media(max-width:700px){.neon-skg .topbar nav a:before{width:17px;height:19px;left:-19px;top:11px}.neon-skg .topbar nav a[href="index.html#experience"]:before{width:20px;left:-22px}.neon-skg.case-open .topbar nav{gap:28px}}

@@ -1,0 +1,4 @@
+@font-face{font-family:ProjectGeo;src:url(assets/geometric.ttf);font-weight:100 900;font-display:swap}
+:root{--project-font:ProjectGeo,"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+body,body *{font-family:var(--project-font)!important}
+[data-project-text]{font-size:var(--project-text-size)!important;font-weight:var(--project-text-weight)!important}

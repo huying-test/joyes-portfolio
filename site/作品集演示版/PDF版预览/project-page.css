@@ -1,0 +1,40 @@
+.project-page {
+  --project-name-size: 27px;
+  --project-meta-size: 17px;
+  --project-main-size: 49px;
+  --project-section-size: 23px;
+  --project-step-size: 27px;
+  --project-body-size: 18px;
+  --project-review-size: 29px;
+  --project-review-body: 20px;
+  --project-metric-size: 78px;
+  --project-unit-size: 39px;
+  --project-title-font: NeonSans, CNBold, "Microsoft YaHei", sans-serif;
+  --project-section-font: CNBold, "Microsoft YaHei", sans-serif;
+}
+
+.project-page .project-name {
+  color: var(--ink);
+  font-size: var(--project-name-size);
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.project-page .project-name small {
+  margin-left: 10px;
+  font-size: var(--project-meta-size);
+  font-weight: 500;
+}
+
+.project-page .project-meta {
+  color: var(--muted);
+  font-size: var(--project-meta-size);
+  line-height: 1.65;
+}
+
+.project-meta .project-name { margin-bottom: 15px; }
+
+.project-page .project-main-title {
+  font: 800 var(--project-main-size)/1.1 var(--project-title-font);
+  letter-spacing: -.043em;
+}

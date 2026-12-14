@@ -1,0 +1,186 @@
+html:has(.reference-project) { height: auto; overflow: auto; }
+.reference-project { height: auto; margin: 0; overflow: visible; background: #16151c; color: #f8f4fa; }
+.reference-project *, .reference-sheet * { box-sizing: border-box; }
+.reference-sheet { display: grid; place-items: center; min-height: 100svh; background: #16151c; }
+.reference-betterwe { background: #111b1d; }
+.reference-activity { background: #101f26; }
+.reference-kol { background: #251e35; }
+.reference-canvas { position: relative; width: 1680px; height: 945px; zoom: var(--reference-zoom, 1); }
+.reference-sheet.kol-process .reference-canvas { width: 1920px; height: 1080px; }
+.reference-sheet.kol-process .canvas { position: relative; inset: auto; transform: none; }
+.reference-sheet .kol-overview-header { position: static; }
+.reference-sheet .web-project-header { display: block; color: #f7f5f4; }
+.web-project-masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 36px;
+  font-family: NeonSans, CNRegular, "Microsoft YaHei", sans-serif;
+}
+.web-project-brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 18px;
+  line-height: 1.22;
+}
+.web-project-brand strong { font-size: 29px; font-weight: 650; letter-spacing: -.035em; }
+.web-project-brand > span { color: #ded6df; }
+.web-project-cross, .web-project-phase > span { color: var(--masthead-accent); }
+.web-project-phase { color: #e4dae1; font-size: 17px; line-height: 1.4; text-align: right; }
+.web-project-phase > span { margin-inline: 7px; }
+.web-project-detail {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  font: 16px/1.42 NeonSans, CNRegular, "Microsoft YaHei", sans-serif;
+  color: #e4dee4;
+}
+.web-project-platforms { display: inline-flex; align-self: center; align-items: center; gap: 4px; }
+.web-project-platforms img { display: block; width: 15px; height: 15px; object-fit: contain; border-radius: 3px; }
+.reference-betterwe .web-project-phase { color: var(--masthead-accent); }
+.reference-activity .activity-overview .web-project-masthead { width: 1556px; }
+.reference-kol .kol-overview-header { padding-left: 0; }
+.reference-kol .kol-layout { margin-top: 15px; }
+.reference-kol .kol-overview-page .kol-overview-metrics { margin-top: 27px; }
+.reference-shoot .shoot-page { padding-top: 32px; }
+.reference-shoot .shoot-page .shoot-header { min-height: 77px; margin-bottom: 13px; }
+.reference-shoot .shoot-page:not(.creator-page) .web-project-brand strong { font-weight: 500; }
+.reference-shoot .shoot-page:not(.creator-page) .web-project-masthead {
+  padding-bottom: 8px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid #d5c0ce20;
+}
+.reference-shoot .creator-process .shoot-grid { grid-auto-rows: 298px; }
+.reference-sheet .betterwe-flow { height: 945px; }
+.reference-sheet .betterwe-flow :is(h1,h2,p), .reference-sheet .betterwe-flow span { position: static; transform: none; }
+.reference-sheet .betterwe-flow h1 { font: 800 var(--project-main-size)/1.1 var(--project-title-font); }
+.reference-sheet .flow-header .project-main-title { margin-top: 12px; }
+.reference-sheet .flow-header + .flow-steps { margin-top: 26px; height: 650px; }
+.reference-sheet .flow-copy h2 { margin: 0; }
+.reference-sheet .flow-media img { aspect-ratio: 3 / 4; object-fit: cover; }
+.reference-sheet .flow-step:nth-child(2) .flow-media, .reference-sheet .flow-step:nth-child(4) .flow-media { align-self: center; }
+.reference-sheet .kol-note-grid figure { min-height: 0; }
+.reference-sheet .photos[role="button"] { inset: 103px 140px auto auto; width: 280px; height: 245px; pointer-events: auto; }
+.reference-sheet .photos[role="button"] .photo { left: var(--offset); top: var(--offset); }
+.reference-sheet .photos:focus-visible { outline-offset: 8px; }
+.reference-sheet [role="button"], .intro-stage [data-reference-image] { cursor: zoom-in; transition: filter .24s ease; }
+.reference-sheet [role="button"]:hover, .intro-stage [data-reference-image]:hover { filter: brightness(1.13); }
+.reference-sheet [role="button"]:focus-visible, .intro-stage [data-reference-image]:focus-visible { outline: 2px solid #bceee5; outline-offset: -3px; }
+.reference-sheet[hidden] { display: none; }
+.reference-album {
+  position: absolute;
+  left: 62px;
+  bottom: 32px;
+  border: 1px solid #87e8d980;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: #172b2d;
+  color: #a8eee2;
+  font: 15px/1.4 NeonSans, "Microsoft YaHei", sans-serif;
+  cursor: zoom-in;
+}
+
+.reference-viewer {
+  width: min(92vw, 1120px);
+  max-width: none;
+  max-height: 94svh;
+  padding: 16px;
+  border: 1px solid #8499a7;
+  border-radius: 12px;
+  background: #13181f;
+  color: #f4f6f9;
+  font: 15px/1.5 "Microsoft YaHei", sans-serif;
+}
+.reference-viewer::backdrop { background: #090c11df; }
+.reference-viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.reference-viewer-controls { justify-content: center; }
+.reference-viewer img { display: block; max-width: 100%; max-height: 73svh; margin: 12px auto; object-fit: contain; }
+.reference-viewer button { min-height: 38px; padding: 4px 10px; border: 1px solid #8499a7; border-radius: 5px; background: #1b232d; color: inherit; font: inherit; cursor: pointer; }
+.reference-viewer button:disabled { opacity: .45; cursor: default; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reference-enter { animation: reference-enter .5s ease-out var(--reveal-delay, 0ms) both; }
+  .flow-steps.reference-enter::before { animation: reference-track .7s ease-out both; transform-origin: left center; }
+  @keyframes reference-enter { from { opacity: .15; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes reference-track { from { scale: 0 1; } to { scale: 1 1; } }
+}
+
+@media (max-width: 999px), (max-aspect-ratio: 4/3) {
+  .reference-sheet { display: block; }
+  .reference-sheet .reference-canvas, .reference-sheet.kol-process .reference-canvas,
+  .reference-sheet .activity-page, .reference-sheet .kol-overview-page, .reference-sheet .shoot-page,
+  .reference-sheet .betterwe-flow, .reference-sheet.kol-process .canvas { width: 100%; height: auto; min-height: 100svh; zoom: 1; }
+  .reference-sheet :is(.activity-page,.kol-overview-page,.shoot-page,.betterwe-flow), .reference-sheet.kol-process .canvas {
+    padding: 28px clamp(18px,4vw,48px) 38px;
+    --project-main-size: clamp(30px,5.5vw,47px);
+    --project-step-size: 23px;
+    --project-body-size: 16px;
+    --project-metric-size: 49px;
+    --project-unit-size: 25px;
+  }
+  .reference-activity .activity-overview .web-project-masthead { width: auto; }
+  .web-project-masthead { align-items: start; gap: 12px; padding-bottom: 8px; }
+  .web-project-brand { font-size: 12px; gap: 3px 7px; }
+  .web-project-brand strong { font-size: clamp(17px,4.8vw,24px); }
+  .web-project-phase { max-width: 50%; font-size: 12px; }
+  .web-project-phase > span { margin-inline: 1px; }
+  .web-project-detail { font-size: 13px; }
+  .reference-sheet .activity-overview .activity-story { width: auto; }
+  .reference-sheet .activity-intro { margin-top: 28px; }
+  .reference-sheet .activity-overview :is(.activity-account,.activity-metrics) { position: static; width: min(100%,560px); transform: none; margin: 30px auto 0; }
+  .reference-sheet .activity-feed img { height: auto; aspect-ratio: 3/4; }
+  .reference-sheet .activity-metrics div { min-height: 105px; }
+  .reference-sheet .activity-route-steps li { white-space: normal; text-align: center; padding-inline: 5px; font-size: 12px; }
+  .reference-sheet .activity-execution .activity-stages { grid-template-columns: 1fr; gap: 30px; }
+  .reference-sheet .activity-stage-description { height: auto; padding-bottom: 13px; }
+  .reference-sheet .activity-review { grid-template-columns: 1fr; gap: 10px; }
+  .reference-sheet .activity-review p { font-size: 16px; }
+  .reference-sheet .flow-header + .flow-steps { grid-template-columns: 1fr; height: auto; }
+  .reference-sheet .flow-steps::before, .reference-sheet .flow-step::after, .reference-sheet .flow-doodle { display: none; }
+  .reference-sheet .flow-step:nth-child(n) { grid-template: "node copy" auto "media media" auto / 40px minmax(0,1fr); gap: 12px; }
+  .reference-sheet .flow-node { width: 35px; height: 35px; align-self: start; margin-top: 10px; }
+  .reference-sheet .flow-copy { min-height: 0; padding: 15px; }
+  .reference-sheet .flow-media { width: min(100%,440px); margin-inline: auto; }
+  .reference-sheet .flow-follow-media { padding: 0; margin: 0; }
+  .reference-album { position: static; margin: 0 0 28px 18px; }
+  .reference-sheet .kol-layout { display: flex; flex-direction: column; align-items: stretch; }
+  .reference-sheet .kol-feature { order: 1; }
+  .reference-sheet .kol-note-grid { order: 2; grid-auto-rows: auto; }
+  .reference-sheet .kol-note-grid figure { aspect-ratio: 1.15; }
+  .reference-sheet .kol-overview-copy { padding: 0; }
+  .reference-sheet .kol-overview-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 8px; }
+  .reference-sheet .kol-overview-metrics div + div { border-left: 0; padding-left: 0; }
+  .reference-sheet .kol-overview-metrics dd { font-size: clamp(34px,7vw,52px); }
+  .reference-sheet .kol-overview-metrics small, .reference-sheet .kol-best-note dd span { font-size: 14px; }
+  .reference-sheet .kol-overview-metrics dt { font-size: 15px; }
+  .reference-sheet .kol-best-note { grid-column: 1 / -1; }
+  .reference-sheet .kol-phone { max-width: 100%; }
+  .reference-sheet.kol-process :is(header,.process,.process-heading,.flow,.review,footer) { position: static; }
+  .reference-sheet.kol-process :is(.planning-ornament,.archive-label,.flow-arrow) { display: none; }
+  .reference-sheet.kol-process .process-heading { margin-top: 25px; }
+  .reference-sheet.kol-process .process h2 { font-size: clamp(30px,5.5vw,44px); }
+  .reference-sheet.kol-process .eyebrow { font-size: 16px; margin-bottom: 12px; }
+  .reference-sheet.kol-process .flow { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+  .reference-sheet.kol-process .step { min-height: 0; padding: 18px; }
+  .reference-sheet.kol-process .step h3 { font-size: 23px; margin: 12px 0 7px; }
+  .reference-sheet.kol-process .step p, .reference-sheet.kol-process .review p { font-size: 16px; }
+  .reference-sheet.kol-process .review { grid-template-columns: 1fr; gap: 12px; margin-block: 25px; }
+  .reference-sheet.kol-process .photos[role="button"] { position: relative; inset: auto; margin: 20px auto; }
+  .reference-sheet .shoot-page .shoot-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .reference-sheet .shoot-theme { padding: 22px 0; }
+  .reference-sheet .shoot-theme h2 { font-size: clamp(28px,5vw,42px); }
+  .reference-sheet .shoot-theme ul { flex-wrap: wrap; gap: 8px; font-size: 13px; }
+  .reference-sheet .shoot-theme li + li { padding-left: 8px; }
+  .reference-sheet .shoot-card { grid-template-columns: 1fr; padding: 18px; min-height: 0; }
+  .reference-sheet .shoot-card .shoot-copy h2 { font-size: 23px; }
+  .reference-sheet .shoot-collage { height: auto; }
+  .reference-sheet .shoot-collage .shoot-phone { width: 33%; height: auto; padding-bottom: 10px; margin-left: -6px; }
+  .reference-sheet .shoot-collage .shoot-post { width: 25%; transform: translateY(8px); }
+  .reference-sheet .shoot-collage .shoot-tiles { margin-left: 6px; gap: 5px; }
+  .reference-sheet :is(.shoot-review,.creator-review) { flex-wrap: wrap; gap: 6px; }
+  .reference-sheet .creator-workflow { grid-template-columns: 1fr; }
+}

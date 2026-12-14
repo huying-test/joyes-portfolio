@@ -1,0 +1,9 @@
+html{overflow-x:clip}
+
+/* 公众号：深松绿、薄荷与柔和米金，以阅读与服务的安静氛围区分项目。 */
+body.dark-ops{--ops-bg:#081410;--ops-cyan:#9be4c8;--ops-lime:#e0e8b3;--ops-amber:#e0d9b8;--ink:#eff6ef;--blue:#9be4c8;--muted:#aec8bb;--line:#c4e9d823;background:radial-gradient(ellipse at 85% 40%,#23554554,transparent 48%),radial-gradient(ellipse at 12% 95%,#3c493127,transparent 46%),linear-gradient(125deg,#08120f,#0b1c16)}
+.dark-ops:before{right:-180px;top:30px;width:900px;height:760px;border:0;border-radius:50%;transform:rotate(-18deg);background:radial-gradient(ellipse,#8cd8b012 0%,#53ba9220 30%,transparent 65%);box-shadow:none;filter:blur(38px)}
+.dark-ops main:before{content:"";position:absolute;right:2%;top:9%;width:39%;height:70%;border:1px solid #a8d5bc15;border-radius:48% 48% 40% 40%;pointer-events:none;z-index:-1;transform:rotate(-8deg)}
+.dark-ops .intro,.dark-ops .review p,.dark-ops .experience-head,.dark-ops .phone-tools span,.dark-ops .platform{color:#b2c9be}.dark-ops .path-copy{color:#b9ccc1}.dark-ops .path-action{color:#a6d5bf}.dark-ops .path.active{background:linear-gradient(90deg,#a5e3bf0d,transparent)}.dark-ops .path:hover{background:linear-gradient(90deg,#bfe0ae10,transparent)}.dark-ops .results dd{color:#adc4b7}
+.dark-ops .device{background:linear-gradient(125deg,#bacabf,#4a6459 19%,#172b23 40%,#526f61 72%,#afc1b4);box-shadow:0 25px 85px #0009,0 0 75px -22px #78c7a242,inset 0 0 0 1px #d4eddf60}.dark-ops .device:after{background:#647c6c}.dark-ops .experience-head button,.dark-ops .phone-tools button{color:#c5ddce;border-color:#c5e3d134}
+.dark-ops dialog{background:#101f18;border-color:#bddac63d}.dark-ops .viewer-tools{background:#14271ef5;border-color:#c8e5d326}.dark-ops .viewer-tools button{background:#294536;border-color:#adcdbb40;color:#e6f4eb}.dark-ops .viewer-tools button:hover{background:#365b45}.dark-ops .viewer-foot{background:#101f18;color:#bdcfc2}

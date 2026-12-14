@@ -1,0 +1,12 @@
+html{overflow-x:clip}
+
+/* 小红书：深钴蓝、冰蓝，斜向光带对应多个账号共同传播。 */
+body.dark-ops{--ops-bg:#080d1b;--ops-cyan:#a3bbff;--ops-lime:#99ddf4;--ops-amber:#c6d2f5;--ink:#edf1ff;--blue:#a3bbff;--muted:#acb8d1;background:#080d1b}
+.dark-ops:before{display:none}.dark-ops .stage{background:#080d1b}
+.dark-ops .backdrop{background:radial-gradient(ellipse at 75% 15%,#24479a40,transparent 58%),radial-gradient(ellipse at 7% 85%,#1b48712b,transparent 50%),#080d1b}
+.dark-ops .backdrop:before{border:0;border-radius:120px;width:1450px;height:320px;right:-430px;top:-40px;transform:rotate(-27deg);background:linear-gradient(180deg,transparent 0%,#5787ef08 20%,#779ffc30 40%,#afc6ff40 48%,#274ec52b 54%,transparent 77%);box-shadow:none;filter:blur(13px)}
+.dark-ops .backdrop:after{left:-320px;bottom:15px;width:1000px;height:180px;border:0;border-radius:80px;transform:rotate(-27deg);background:linear-gradient(180deg,transparent,#81c8f218,transparent);box-shadow:none;filter:blur(16px)}
+.dark-ops .identity-card{background:linear-gradient(135deg,#192642ed,#10192ceb 68%,#0c1221f5);border-color:#b9caff32}.dark-ops .identity-card:before{background:linear-gradient(90deg,transparent,#a2bdff9c,transparent)}
+.dark-ops .intro-copy,.dark-ops .review-title p,.dark-ops .task p{color:#b5c0d8}.dark-ops .identity-card>p,.dark-ops .account-head small,.dark-ops .column-heading span,.dark-ops .column-note,.dark-ops .account-results dd{color:#aebdd8}
+.dark-ops .sticker{color:#bdd0ff;border-color:#a7c0ff38;background:#83a5ff0c}.dark-ops .identity-card:nth-child(2) .sticker{color:#a5e5f7;border-color:#9bdcf438;background:#9bdcf40b}.dark-ops .identity-card:nth-child(3) .sticker{color:#d3ddff;border-color:#c7d1f533;background:#bdcaff0b}
+.dark-ops .home-frame,.dark-ops .content-scroll{background:#13203ac4;border-color:#b7caff2e}.dark-ops .chapter-nav>div{background:#13213ae8;border-color:#b5c7ff36}.dark-ops .chapter-nav button[aria-current]{background:#b3c8ff;color:#111d37}.dark-ops .chapter-nav button:hover{background:#25385d;color:#f0f4ff}

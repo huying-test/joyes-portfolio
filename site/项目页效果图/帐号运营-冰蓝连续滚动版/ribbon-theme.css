@@ -1,0 +1,14 @@
+/* 保留各项目底色、强调色与面板，仅添加两条边缘色带及细装饰。 */
+html{overflow-x:clip}
+.dark-ops:before{display:block;position:fixed;inset:0;width:100vw;height:100svh;border:0;border-radius:0;transform:none;filter:none;box-shadow:none;background:url('assets/diffuse-ribbons.svg') center/cover no-repeat;opacity:.85;pointer-events:none;z-index:0}
+.dark-ops main:before{display:none}
+.dark-ops .backdrop:before{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;transform:none;filter:none;box-shadow:none;background:url('assets/diffuse-ribbons.svg') center/cover no-repeat;opacity:.85}
+.dark-ops .backdrop:after{display:none}
+.dark-ops:has(.backdrop):before{display:none}
+.dark-ops .intro-heading h1{position:relative;display:inline-block}
+.dark-ops .intro-heading h1:before{content:"";position:absolute;inset:-12px -20px;pointer-events:none;opacity:.55;background:linear-gradient(var(--ops-cyan),var(--ops-cyan)) left top/14px 1px no-repeat,linear-gradient(var(--ops-cyan),var(--ops-cyan)) left top/1px 14px no-repeat,linear-gradient(var(--ops-cyan),var(--ops-cyan)) right bottom/14px 1px no-repeat,linear-gradient(var(--ops-cyan),var(--ops-cyan)) right bottom/1px 14px no-repeat}
+.dark-ops .copy h2{position:relative}
+.dark-ops .copy h2:after{content:"";display:block;position:absolute;left:225px;bottom:-10px;width:96px;height:7px;border-bottom:2px solid var(--ops-lime);border-radius:50%;transform:rotate(-3deg);opacity:.5;pointer-events:none}
+.dark-ops .overview h2{position:relative;display:inline-block}
+.dark-ops .overview h2:after{content:"";position:absolute;right:-26px;top:-5px;width:13px;height:13px;border-top:1px solid var(--ops-cyan);border-right:1px solid var(--ops-cyan);opacity:.65;pointer-events:none}
+@media(max-width:800px){.dark-ops:before,.dark-ops .backdrop:before{opacity:.55;background-size:auto 100svh;background-position:center top}.dark-ops .intro-heading h1:before{inset:-10px -12px}.dark-ops .copy h2:after{left:165px;width:70px}.dark-ops .overview h2:after{display:none}}

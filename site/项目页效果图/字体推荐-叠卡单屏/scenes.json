@@ -1,0 +1,296 @@
+{
+  "categories": [
+    {
+      "name": "上班翻包",
+      "description": "以“包里有什么”为切口，展示阅读器与通勤装备的搭配。"
+    },
+    {
+      "name": "宅家日常",
+      "description": "结合居家阅读与休闲时刻，营造轻松、自在的氛围。"
+    },
+    {
+      "name": "外出游玩",
+      "description": "结合出行装备与途中阅读，呈现随身携带的便利。"
+    },
+    {
+      "name": "桌面搭子",
+      "description": "搭配文具、键盘等桌面物品，呈现办公与学习中的阅读时刻。"
+    },
+    {
+      "name": "AI 辅助",
+      "description": "针对多产品图片的风格统一需求，尝试用 AI 辅助生成场景图，提高出图效率，节省拍摄费用。"
+    }
+  ],
+  "items": [
+    {
+      "id": 0,
+      "category": "AI 辅助",
+      "name": "Ai 1",
+      "src": "assets/scenes/0.webp",
+      "original": "assets/scenes/original-0.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 1,
+      "category": "AI 辅助",
+      "name": "Ai 2",
+      "src": "assets/scenes/1.webp",
+      "original": "assets/scenes/original-1.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 2,
+      "category": "AI 辅助",
+      "name": "Ai 3",
+      "src": "assets/scenes/2.webp",
+      "original": "assets/scenes/original-2.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 3,
+      "category": "AI 辅助",
+      "name": "Ai 4",
+      "src": "assets/scenes/3.webp",
+      "original": "assets/scenes/original-3.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 4,
+      "category": "AI 辅助",
+      "name": "Ai 5",
+      "src": "assets/scenes/4.webp",
+      "original": "assets/scenes/original-4.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 5,
+      "category": "AI 辅助",
+      "name": "Ai 6",
+      "src": "assets/scenes/5.webp",
+      "original": "assets/scenes/original-5.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 6,
+      "category": "桌面搭子",
+      "name": "办公桌搭 1",
+      "src": "assets/scenes/6.webp",
+      "original": "assets/scenes/original-6.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 7,
+      "category": "桌面搭子",
+      "name": "办公桌搭 2",
+      "src": "assets/scenes/7.webp",
+      "original": "assets/scenes/original-7.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 8,
+      "category": "桌面搭子",
+      "name": "办公桌搭 3",
+      "src": "assets/scenes/8.webp",
+      "original": "assets/scenes/original-8.jpg",
+      "width": 1080,
+      "height": 1436
+    },
+    {
+      "id": 9,
+      "category": "桌面搭子",
+      "name": "办公桌搭 4",
+      "src": "assets/scenes/9.webp",
+      "original": "assets/scenes/original-9.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 10,
+      "category": "宅家日常",
+      "name": "宅家看书 1",
+      "src": "assets/scenes/10.webp",
+      "original": "assets/scenes/original-10.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 11,
+      "category": "宅家日常",
+      "name": "宅家看书 2",
+      "src": "assets/scenes/11.webp",
+      "original": "assets/scenes/original-11.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 12,
+      "category": "宅家日常",
+      "name": "宅家看书 3",
+      "src": "assets/scenes/12.webp",
+      "original": "assets/scenes/original-12.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 13,
+      "category": "宅家日常",
+      "name": "宅家看书 4",
+      "src": "assets/scenes/13.webp",
+      "original": "assets/scenes/original-13.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 14,
+      "category": "宅家日常",
+      "name": "宅家看书 5",
+      "src": "assets/scenes/14.webp",
+      "original": "assets/scenes/original-14.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 15,
+      "category": "宅家日常",
+      "name": "宅家看书 6",
+      "src": "assets/scenes/15.webp",
+      "original": "assets/scenes/original-15.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 16,
+      "category": "宅家日常",
+      "name": "宅家看书 7",
+      "src": "assets/scenes/16.webp",
+      "original": "assets/scenes/original-16.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 17,
+      "category": "宅家日常",
+      "name": "宅家看书 8",
+      "src": "assets/scenes/17.webp",
+      "original": "assets/scenes/original-17.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 18,
+      "category": "外出游玩",
+      "name": "户外看书 1",
+      "src": "assets/scenes/18.webp",
+      "original": "assets/scenes/original-18.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 19,
+      "category": "外出游玩",
+      "name": "户外看书 2",
+      "src": "assets/scenes/19.webp",
+      "original": "assets/scenes/original-19.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 20,
+      "category": "外出游玩",
+      "name": "户外看书 3",
+      "src": "assets/scenes/20.webp",
+      "original": "assets/scenes/original-20.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 21,
+      "category": "外出游玩",
+      "name": "户外看书 4",
+      "src": "assets/scenes/21.webp",
+      "original": "assets/scenes/original-21.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 22,
+      "category": "外出游玩",
+      "name": "户外看书 5",
+      "src": "assets/scenes/22.webp",
+      "original": "assets/scenes/original-22.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 23,
+      "category": "外出游玩",
+      "name": "户外看书 6",
+      "src": "assets/scenes/23.webp",
+      "original": "assets/scenes/original-23.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 24,
+      "category": "上班翻包",
+      "name": "翻包 1",
+      "src": "assets/scenes/24.webp",
+      "original": "assets/scenes/original-24.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 25,
+      "category": "上班翻包",
+      "name": "翻包 2",
+      "src": "assets/scenes/25.webp",
+      "original": "assets/scenes/original-25.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 26,
+      "category": "上班翻包",
+      "name": "翻包 3",
+      "src": "assets/scenes/26.webp",
+      "original": "assets/scenes/original-26.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 27,
+      "category": "上班翻包",
+      "name": "翻包 4",
+      "src": "assets/scenes/27.webp",
+      "original": "assets/scenes/original-27.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 28,
+      "category": "上班翻包",
+      "name": "翻包 5",
+      "src": "assets/scenes/28.webp",
+      "original": "assets/scenes/original-28.jpg",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "id": 29,
+      "category": "上班翻包",
+      "name": "翻包 6",
+      "src": "assets/scenes/29.webp",
+      "original": "assets/scenes/original-29.jpg",
+      "width": 1080,
+      "height": 1440
+    }
+  ]
+}

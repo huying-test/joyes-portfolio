@@ -1,0 +1,143 @@
+.betterwe-flow {
+  --mint: #87e8d9;
+  --ink: #f0f5f1;
+  --muted: #d4e0dd;
+  --rule: #9ecec572;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  height: 100svh;
+  overflow: hidden;
+  padding: 52px 62px 46px;
+  background:
+    linear-gradient(180deg, #101b1df2 0%, #101b1de8 33%, #101b1ddc 70%, #0e171bf2 100%),
+    url(assets/betterwe/field.png) center / cover;
+  color: var(--ink);
+  font-family: NeonSans, CNRegular, "Microsoft YaHei", sans-serif;
+}
+
+.betterwe-flow *, .betterwe-flow *::before, .betterwe-flow *::after { box-sizing: border-box; }
+.betterwe-flow h1, .betterwe-flow h2, .betterwe-flow p, .betterwe-flow figure { margin: 0; }
+.flow-header { position: relative; }
+.flow-project > span, .flow-header h1 > span { color: var(--mint); }
+.flow-header h1 {
+  margin-top: 20px;
+}
+
+.flow-steps {
+  --gap: 22px;
+  --cell-height: 300px;
+  --track-height: 80px;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  list-style: none;
+  padding: 0;
+  margin: 41px 0 0;
+}
+
+.flow-steps::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(var(--cell-height) + var(--track-height) / 2);
+  border-top: 1px solid var(--rule);
+  z-index: -1;
+}
+
+.flow-step {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: var(--cell-height) var(--track-height) var(--cell-height);
+  grid-template-areas: "copy" "node" "media";
+}
+
+.flow-step:nth-child(even) { grid-template-areas: "media" "node" "copy"; }
+.flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--cell-height) + var(--track-height) / 2);
+  right: calc(var(--gap) / -2);
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--mint);
+  border-right: 1px solid var(--mint);
+  transform: translate(1px, -50%) rotate(45deg);
+}
+
+.flow-node {
+  grid-area: node;
+  justify-self: center;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #87e8d9a0;
+  border-radius: 50%;
+  background: #122629;
+  color: var(--mint);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-copy {
+  grid-area: copy;
+  align-self: end;
+  min-height: 199px;
+  display: grid;
+  align-content: center;
+  gap: 11px;
+  padding: 21px 20px;
+  border: 1px solid #a0dfd43e;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #294849dc, #16292ce8);
+}
+
+.flow-step:nth-child(even) .flow-copy {
+  align-self: start;
+  background: linear-gradient(135deg, #203236e8, #152326f5);
+}
+
+.flow-copy h2 { font: 700 var(--project-step-size)/1.2 var(--project-section-font); color: var(--mint); }
+.flow-copy p { font-size: var(--project-body-size); line-height: 1.58; color: var(--muted); text-wrap: pretty; }
+.flow-media { grid-area: media; width: 100%; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.flow-media img {
+  display: block;
+  width: calc((100% - 10px) / 2);
+  height: auto;
+  min-width: 0;
+  object-fit: contain;
+  border-radius: 15px;
+  box-shadow: 0 11px 30px #080d10a0;
+}
+
+
+.flow-doodle { position: absolute; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.flow-rays { width: 58px; left: 733px; top: 24px; stroke: #ead66a; transform: rotate(13deg); }
+.flow-star { width: 50px; top: 101px; right: 82px; stroke: #a2d2ee; opacity: .83; }
+.flow-sweep { width: 90px; bottom: 56px; right: 81px; stroke: var(--mint); opacity: .66; }
+
+
+.flow-step-follow .flow-copy {
+  gap: 10px;
+  background: linear-gradient(135deg, #2b4a47eb, #172b2dfa);
+}
+.flow-step-follow .flow-copy p:last-child { font-size: var(--project-body-size); line-height: 1.58; }
+.flow-follow-media {
+  grid-area: media;
+  display: grid;
+  align-content: start; padding-top: 55px;
+  gap: 12px;
+  text-align: center;
+}
+.flow-follow-media > .flow-media { grid-area: auto; }
+.flow-follow-media figcaption { color: var(--mint); font-size: 15px; font-weight: 600; }
+
+
+
+

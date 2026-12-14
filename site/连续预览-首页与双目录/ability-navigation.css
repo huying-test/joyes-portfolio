@@ -1,0 +1,29 @@
+/* Each capability has a consistent navigation color in all entry paths. */
+@view-transition{navigation:auto}
+.capability-transition{position:fixed;inset:60px 0 0;z-index:24;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--chapter-color),transparent 92%),transparent 65%),#0b111b;isolation:isolate;animation:chapter-in .4s ease both;outline:none}
+.capability-transition:before{content:'';position:absolute;inset:0;z-index:-1;background:url(assets/grain.png);opacity:.07;mix-blend-mode:soft-light;pointer-events:none}
+.chapter-number{font:300 13px NeonSans,sans-serif;color:#8e9db2;letter-spacing:.16em;margin:0 0 32px}
+.chapter-english{font:500 clamp(27px,4vw,56px)/1.15 NeonSans,sans-serif;letter-spacing:-.035em;color:var(--chapter-color);margin:0 0 15px}
+.capability-transition h1{font:700 clamp(40px,6vw,82px)/1.3 CNBold,'Microsoft YaHei',sans-serif;letter-spacing:.06em;color:#f0f4fc;margin:0}
+.chapter-count{font:300 14px/1.8 CNThin,'Microsoft YaHei',sans-serif;color:#a6b2c5;margin:24px 0 45px}
+.chapter-continue{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;font:400 13px CNRegular,'Microsoft YaHei',sans-serif;color:var(--chapter-color);border-bottom:1px solid var(--chapter-color)}
+@keyframes chapter-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.capability-transition{top:104px}.chapter-count{font-size:12px}}
+[data-case-ability="brand"],[data-filter="brand"],[data-ability-link="brand"]{--ability-color:#ff79cb}
+[data-case-ability="marketing"],[data-filter="marketing"],[data-ability-link="marketing"]{--ability-color:#2fd2c3}
+[data-case-ability="content"],[data-filter="content"],[data-ability-link="content"]{--ability-color:#62c8ff}
+[data-case-ability="account"],[data-filter="account"],[data-ability-link="account"]{--ability-color:#ead66a}
+[data-case-ability="creator"],[data-filter="creator"],[data-ability-link="creator"]{--ability-color:#ff9b7a}
+body.ireader-page .case-abilities button[data-case-ability],body.ireader-page .ability-filters button[data-filter]:not([data-filter="all"]){color:color-mix(in srgb,var(--ability-color),#a6b2c4 30%)}
+body.ireader-page .case-abilities button[data-case-ability]:hover,body.ireader-page .case-abilities button[data-case-ability][aria-current],body.ireader-page .ability-filters button[data-filter][aria-pressed=true]:not([data-filter="all"]){color:var(--ability-color)}
+body.ireader-page .case-abilities button[data-case-ability]:after,body.ireader-page .ability-filters button[data-filter]:not([data-filter="all"]):after{background:var(--ability-color);box-shadow:none}
+.ability-page .ability-topnav{position:absolute;left:50%;transform:translateX(-50%);top:0;height:60px}
+.ability-page.case-open .topbar .ability-topnav .ability-navigation{position:static;left:auto;right:auto;transform:none;height:60px;display:flex;align-items:center;gap:23px;white-space:nowrap}
+.ability-page .ability-navigation a[data-ability-link]{position:relative;color:var(--ability-color);font-size:12px;min-height:44px;display:flex;align-items:center}
+.ability-page .ability-navigation a[data-ability-link]:before{display:none}
+.ability-page .ability-navigation a[data-ability-link]:after{display:block;background:var(--ability-color);bottom:5px;height:3px;left:0;right:0;opacity:0;transform:scaleX(.2);transition:opacity .2s,transform .2s}
+.ability-page .ability-navigation a[data-ability-link]:hover:after,.ability-page .ability-navigation a[data-ability-link][aria-current]:after{opacity:1;transform:scaleX(1)}
+.ability-page[data-ability=brand]{--accent:#ff79cb}.ability-page[data-ability=marketing]{--accent:#2fd2c3}.ability-page[data-ability=content]{--accent:#62c8ff}.ability-page[data-ability=account]{--accent:#ead66a}.ability-page[data-ability=creator]{--accent:#ff9b7a}
+.ability-page.case-open .rail a:hover,.ability-page.case-open .rail a[aria-current]{color:var(--accent)}
+@media(max-width:1100px){.ability-page.case-open .topbar .ability-topnav .ability-navigation{gap:16px}.ability-page .ability-navigation a[data-ability-link]{font-size:11px}}
+@media(max-width:900px){.ability-page .ability-topnav{top:52px;height:44px}.ability-page.case-open .topbar .ability-topnav .ability-navigation{height:44px;gap:24px}}

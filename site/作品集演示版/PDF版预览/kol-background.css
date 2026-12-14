@@ -1,0 +1,7 @@
+:root {
+  --kol-campaign-background:
+    linear-gradient(90deg, #251e35ec, #251e35bd 56%, #251e35aa),
+    radial-gradient(ellipse at 7% 86%, #294661c4, transparent 58%),
+    radial-gradient(ellipse at 86% 25%, #704c7499, transparent 63%),
+    url("assets/kol/2.webp") left 56% / 160% auto no-repeat #251e35;
+}

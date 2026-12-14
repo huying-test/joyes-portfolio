@@ -1,0 +1,24 @@
+.opening{height:100svh}.opening-stage{position:relative}
+.catalog{position:relative;isolation:isolate;display:block}
+/* The grain stays inside the directory rather than over the opening video. */
+@scope (.catalog){:scope:after{position:absolute} .sheet{position:relative}}
+.about{position:fixed;inset:0;z-index:40}
+.about[hidden]{display:none!important}
+.about-nav{z-index:2}
+@font-face{font-family:HomeMarker;src:url(assets/marker.ttf);font-weight:700;font-display:swap}
+.home-identity-name{font-family:HomeMarker,cursive;font-weight:700;font-size:clamp(25px,2.8vw,43px);letter-spacing:-.06em;color:#fff4dd;-webkit-text-fill-color:#fff4dd;-webkit-text-stroke:0;background:none;filter:none;text-shadow:0 1px 3px #4c121d55;line-height:1.1}
+.home-identity-name:after{content:"";display:block;width:85%;height:3px;background:#ead66a;margin-top:7px;transform:rotate(-5deg);clip-path:polygon(0 30%,100% 0,97% 100%,4% 80%)}
+.home-hand-title{position:absolute;left:4%;bottom:10%;margin:0;z-index:2;font-family:HomeMarker,cursive;font-size:clamp(32px,6.5vw,104px);font-weight:700;line-height:1.01;letter-spacing:-.075em;color:#fff4dd;text-shadow:0 2px 5px #5c192c44;pointer-events:none;transform:rotate(-6deg);transition:opacity .3s,visibility .3s}
+.home-hand-title>span{display:block}.home-hand-title .folio-word{position:relative;margin-left:10%;width:max-content}
+.folio-word svg{position:absolute;left:-4%;bottom:-14%;width:112%;height:18%;overflow:visible;fill:none;stroke:#ead66a;stroke-width:4;stroke-linecap:round}
+.opening-stage[data-phase="transition"] .home-hand-title,.opening-stage[data-phase="secondary"] .home-hand-title{opacity:0;visibility:hidden}
+@media(max-width:650px){.home-hand-title{font-size:7vw;left:5%;bottom:13%}.home-identity-name{font-size:15px}.home-identity-name:after{height:2px;margin-top:3px}.folio-word svg{stroke-width:5}}
+.catalog-stage{position:relative}
+@scope (.catalog){
+ :scope.is-switching{height:195svh}
+ :scope.is-switching .catalog-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#030508}
+ :scope.is-switching .sheet{position:absolute;inset:0;height:100svh;min-height:0;background:transparent}
+ :scope.is-switching .wrap{height:100svh;min-height:0}
+ :scope.is-switching #abilities{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
