@@ -12,7 +12,7 @@
   row-gap: 5px;
   color: #f3f6fb;
   font-family: Arial, "Microsoft YaHei", sans-serif;
-  text-shadow: 0 1px 6px #090e16;
+  text-shadow: 0 1px 2px #090e16, 0 1px 6px #090e16b3;
   pointer-events: none;
 }
 .case-identity[data-capability="brand"] { --credit-accent: #ff8bcd; }
@@ -28,9 +28,7 @@
   font-family: inherit;
   color: inherit;
   letter-spacing: -.02em;
-  background: #101822e0;
   padding: 5px 9px;
-  border-radius: 4px;
 }
 .case-identity-details {
   grid-area: details;
@@ -40,8 +38,6 @@
   margin: 0;
   max-width: min(620px, 100%);
   padding: 5px 9px;
-  border-radius: 4px;
-  background: #101822e0;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -50,7 +46,7 @@
   align-items: baseline;
   gap: 6px;
 }
-.case-identity-details dt { flex: none; color: #9eafc2; }
+.case-identity-details dt { flex: none; color: #d3dfeb; }
 .case-identity-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
 .case-identity-ability {
   grid-area: ability;
@@ -62,8 +58,6 @@
   font-size: 19px;
   font-weight: 700;
   white-space: nowrap;
-  background: #101822e0;
-  border-radius: 50%;
 }
 .case-identity-ability::before,
 .case-identity-ability::after {
