@@ -1,6 +1,7 @@
 (async () => {
   const section = document.querySelector('#screensaver');
-  const screen = document.querySelector('#saver-screen');
+  const screen = section.querySelector('#saver-screen');
+  const tabs = [...section.querySelectorAll('.saver-tabs [data-category]')];
   const items = await fetch('screensavers.json').then(response => { if (!response.ok) throw new Error('Screensaver manifest unavailable'); return response.json(); });
   let category = 'IP屏保';
   let index = 0;
@@ -25,7 +26,7 @@
     requestAnimationFrame(() => screen.parentElement.classList.add('is-refreshing'));
     document.querySelector('#saver-count').textContent = `${String(items.indexOf(item) + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
     document.querySelector('#saver-name').textContent = item.name;
-    document.querySelectorAll('[data-category]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
+    tabs.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category === category)));
     schedule();
   }
   function advance(delta) {
@@ -34,15 +35,26 @@
     category = next.category;
     render(filtered().indexOf(next));
   }
-  document.querySelectorAll('[data-category]').forEach(button => button.addEventListener('click', () => { category = button.dataset.category; render(); }));
+  tabs.forEach(button => button.addEventListener('click', () => { category = button.dataset.category; render(); }));
   document.querySelector('#saver-prev').addEventListener('click', () => advance(-1));
   document.querySelector('#saver-next').addEventListener('click', () => advance(1));
   function syncPlay() { play.textContent = playing ? 'Ⅱ' : '▷'; play.setAttribute('aria-pressed', String(playing)); play.setAttribute('aria-label', playing ? '暂停屏保轮换' : '播放屏保轮换'); }
   play.addEventListener('click', () => { playing = !playing; syncPlay(); schedule(); });
-  section.querySelector('.reader-photo').addEventListener('mouseenter', () => { hovering = true; schedule(); });
+  section.querySelector('.reader-photo').addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || hovering) return;
+    hovering = true;
+    schedule();
+  });
   section.querySelector('.reader-photo').addEventListener('mouseleave', () => { hovering = false; schedule(); });
   // Check the local viewport: scaled, nested project frames can give misleading IO ratios.
-  function updateVisibility(){const r=section.getBoundingClientRect();const next=r.top<innerHeight*.8&&r.bottom>innerHeight*.2;if(next!==visible){visible=next;schedule();}}
+  function updateVisibility(){
+    const rect = section.getBoundingClientRect();
+    const next = rect.top < innerHeight * .8 && rect.bottom > innerHeight * .2;
+    if (next === visible) return;
+    visible = next;
+    if (!visible) hovering = false;
+    schedule();
+  }
   addEventListener('scroll',updateVisibility,{passive:true});
   addEventListener('resize',updateVisibility);
   const visibilityTimer=setInterval(updateVisibility,400);

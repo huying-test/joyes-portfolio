@@ -1,0 +1,94 @@
+body.case-open .case-view.has-case-identity {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 8px;
+}
+.case-viewport {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.case-identity {
+  --credit-accent: #62c8ff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title ability" "details ability";
+  align-items: start;
+  column-gap: 25px;
+  row-gap: 5px;
+  width: 100%;
+  padding: 9px 18px 11px;
+  color: #f3f6fb;
+  background: #101822;
+  border-block: 1px solid #a9c5e32b;
+  font-family: NeonSans, "Microsoft YaHei", sans-serif;
+}
+.case-identity[data-capability="brand"] { --credit-accent: #ff8bcd; }
+.case-identity[data-capability="marketing"] { --credit-accent: #52dbcb; }
+.case-identity[data-capability="account"] { --credit-accent: #f2dc79; }
+.case-identity[data-capability="creator"] { --credit-accent: #ffa388; }
+.case-identity .case-identity-title {
+  grid-area: title;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 700;
+  font-family: inherit;
+  color: inherit;
+  letter-spacing: -.02em;
+}
+.case-identity-details {
+  grid-area: details;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 17px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.case-identity-details > div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.case-identity-details dt { flex: none; color: #9eafc2; }
+.case-identity-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.case-identity-ability {
+  grid-area: ability;
+  align-self: start;
+  margin: 6px 7px 0 0;
+  padding: 3px 12px;
+  position: relative;
+  color: var(--credit-accent);
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.case-identity-ability::before,
+.case-identity-ability::after {
+  content: "";
+  position: absolute;
+  inset: -2px -4px;
+  border: 1px solid currentColor;
+  border-radius: 51% 47% 49% 43%;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.case-identity-ability::after {
+  inset: -4px -5px -2px;
+  border-right-color: transparent;
+  opacity: .5;
+  transform: rotate(5deg);
+}
+@media (max-width: 700px) {
+  .case-identity {
+    grid-template-areas: "title ability" "details details";
+    padding: 8px 9px;
+    gap: 6px;
+  }
+  .case-identity .case-identity-title { font-size: 16px; }
+  .case-identity-ability { margin: 2px 4px 0 0; padding: 2px 4px; font-size: 13px; }
+  .case-identity-details { font-size: 12px; gap: 3px 10px; }
+}

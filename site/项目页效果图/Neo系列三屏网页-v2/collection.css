@@ -7,3 +7,5 @@
 @media(prefers-reduced-motion:reduce){.wave-slot{animation:none}.wave-card{transition:none}.collection{visibility:visible}.wave-pause{display:none}}
 @media(max-width:1099px){.collection-heading>p{width:auto}}
 @media(max-width:600px){.collection header{display:block}.collection header>span:last-child{width:auto;text-align:left;margin-top:12px}.collection-brand{font-size:22px}}
+
+.gallery-tools > div[hidden] { display: none; }

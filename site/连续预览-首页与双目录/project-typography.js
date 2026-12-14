@@ -11,7 +11,7 @@
   '品牌周边-动效版':'.overview h1,.thinking h2',
   'Tango三屏网页':'.hero-copy h1,.section-head h2,.third-head h2',
   'Ocean4Plus三屏网页':'.hero h1,.versions h2,.process h2',
-  '詹青云两屏-v2':'.intro h1,.outro h2:not(.strategy-title)',
+  '詹青云两屏-v2':'.intro h1,.challenge h2',
   '营销策划-用户活动与新品转化-v3':'.hero h1,.panel h2',
   'Neo系列三屏网页-v2':'.hero h2,.process-head h2,.continuation-heading h2,.collection-heading h2',
   '长文策划-手机阅读版':'.panel h1,.panel h2',

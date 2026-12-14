@@ -1,5 +1,4 @@
 const gallery = document.querySelector('.gallery');
-const toggle = document.querySelector('#toggle');
 const dialog = document.querySelector('#viewer');
 const original = document.querySelector('#original');
 const title = document.querySelector('#viewer-title');
@@ -11,11 +10,12 @@ function fit() {
 }
 fit();
 addEventListener('resize', fit);
-toggle.addEventListener('click', () => {
-  const open = gallery.classList.toggle('is-open');
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.innerHTML = open ? '收拢作品 <span>↙</span>' : '展开作品 <span>↗</span>';
-});
+const compactDeck = matchMedia('(max-width: 800px)');
+function layoutDeck() {
+  gallery.classList.toggle('is-open', compactDeck.matches);
+}
+layoutDeck();
+compactDeck.addEventListener('change', layoutDeck);
 function show(index) {
   current = (index + names.length) % names.length;
   original.src = `assets/original-${current}.png`;

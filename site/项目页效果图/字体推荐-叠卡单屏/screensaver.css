@@ -17,3 +17,7 @@ html{scroll-behavior:smooth}footer a{color:inherit;text-decoration:none;padding:
 .saver .photo-scene{inset:auto;left:50%;top:50%;width:100%;height:105.66%;transform:translate(-50%,-50%) scale(1.3)}.saver .reader-base{position:absolute;inset:0;clip-path:inset(14.1% 14.6% 13.7% 14.25% round 3%)}.saver .reader-screen{left:20.626%;top:20.0967%;width:57.8269%;height:57.7348%;clip-path:none;border-radius:3px;background:#e8e8e5}.saver .saver-full{z-index:2}
 
 .saver-editorial .methods{margin-top:216px}@media(max-width:800px){.saver-editorial .methods{margin-top:28px}}
+
+/* The enlarged artwork extends beyond the reader and must not intercept the tabs. */
+.saver .photo-scene { pointer-events: none; }
+.saver .saver-tabs { position: relative; z-index: 1; }

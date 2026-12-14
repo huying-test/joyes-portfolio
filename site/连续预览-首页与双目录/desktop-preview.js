@@ -11,7 +11,7 @@
  function fit(){const scale=Math.min(innerWidth/1600,innerHeight/900);stage.style.width=1600*scale+'px';stage.style.height=900*scale+'px';frame.style.transform='scale('+scale+')';document.documentElement.style.setProperty('--desktop-scale',scale);}
  fit();addEventListener('resize',fit);
  let detach=()=>{};
- function sync(){try{const url=new URL(frame.contentWindow.location.href);if(url.origin!==location.origin||!pages.has(url.pathname))return;history.replaceState(null,'',url.pathname+url.search+url.hash);document.title=frame.contentDocument.title||'Joye’s portfolio';}catch{}}
+ function sync(){try{const url=new URL(frame.contentWindow.location.href);if(url.origin!==location.origin||!pages.has(url.pathname))return;history.replaceState(null,'',url.pathname+url.search+url.hash);document.title=frame.contentDocument.title||"Joye's portfolio";}catch{}}
  frame.onload=()=>{
   detach();loading.hidden=true;sync();
   const win=frame.contentWindow,doc=frame.contentDocument;

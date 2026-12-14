@@ -47,7 +47,10 @@
   viewer.setAttribute('aria-label', '查看项目图片');
   viewer.innerHTML = `
     <div class="reference-viewer-bar"><span class="reference-caption"></span><form method="dialog"><button autofocus>关闭</button></form></div>
-    <img alt="">
+    <div class="reference-viewer-media">
+      <img alt="">
+      <a class="reference-viewer-video" target="_blank" rel="noopener noreferrer" hidden>在小红书观看 ↗</a>
+    </div>
     <div class="reference-viewer-bar reference-viewer-controls">
       <button type="button" data-move="-1" aria-label="上一张图片">上一张</button>
       <output aria-live="polite"></output>
@@ -55,11 +58,13 @@
     </div>`;
   document.body.append(viewer);
   const image = viewer.querySelector('img');
+  const videoLink = viewer.querySelector('.reference-viewer-video');
   const caption = viewer.querySelector('.reference-caption');
   const counter = viewer.querySelector('output');
   const previous = viewer.querySelector('[data-move="-1"]');
   const next = viewer.querySelector('[data-move="1"]');
   let items = [], position = 0, opener;
+  const videos = new Map((window.CASE_VIDEOS ?? []).map(video => [video.src, video]));
 
   function render(index) {
     if (index < 0 || index >= items.length) return;
@@ -67,6 +72,15 @@
     const item = items[index];
     image.src = item.currentSrc || item.src;
     image.alt = caption.textContent = item.alt;
+    const video = videos.get(item.dataset?.caseVideo ?? item.src);
+    if (video) {
+      videoLink.href = video.url;
+      videoLink.setAttribute('aria-label', '在小红书观看：' + video.title + '（新标签页）');
+    } else {
+      if (document.activeElement === videoLink) viewer.querySelector('form button').focus();
+      videoLink.removeAttribute('href');
+    }
+    videoLink.hidden = !video;
     counter.textContent = (index + 1) + ' / ' + items.length;
     previous.disabled = index === 0;
     next.disabled = index === items.length - 1;
@@ -111,12 +125,19 @@
     interactive(gallery, '查看合作笔记', () => open(images, images.length - 1, gallery));
   }
   if (window.CASE_GROUPS) {
+    const photos = window.CASE_GROUPS.flatMap(group => group.photos);
     const album = document.createElement('button');
     album.type = 'button';
     album.className = 'reference-album';
     album.textContent = '查看全部赛事素材';
-    album.addEventListener('click', () => open(window.CASE_GROUPS.flatMap(group => group.photos), 0, album));
+    album.addEventListener('click', () => open(photos, 0, album));
     document.querySelector('.reference-betterwe .reference-canvas').append(album);
+    const videoEntry = document.querySelector('[data-case-video-entry]');
+    const videoPhotos = photos.filter(photo => videos.has(photo.src));
+    if (videoEntry && videoPhotos.length) {
+      videoEntry.hidden = false;
+      videoEntry.addEventListener('click', () => open(videoPhotos, 0, videoEntry));
+    }
   }
   document.documentElement.dataset.ready = 'true';
 })();

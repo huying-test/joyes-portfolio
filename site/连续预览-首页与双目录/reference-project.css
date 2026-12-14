@@ -98,7 +98,37 @@ html:has(.reference-project) { height: auto; overflow: auto; }
 .reference-viewer::backdrop { background: #090c11df; }
 .reference-viewer-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .reference-viewer-controls { justify-content: center; }
-.reference-viewer img { display: block; max-width: 100%; max-height: 73svh; margin: 12px auto; object-fit: contain; }
+.reference-viewer-media { position: relative; width: fit-content; max-width: 100%; margin: 12px auto; }
+.reference-viewer img { display: block; max-width: 100%; max-height: 73svh; object-fit: contain; }
+.reference-viewer-video {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: end;
+  align-items: start;
+  padding: 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  text-shadow: 0 1px 3px #000;
+  background: linear-gradient(#101820b8, transparent 70px);
+}
+.reference-viewer-video[hidden], .betterwe-video-entry[hidden] { display: none; }
+.reference-viewer-video:hover, .reference-viewer-video:focus-visible { outline: 2px solid #87e6dc; outline-offset: -2px; }
+.betterwe-video-entry {
+  justify-self: start;
+  padding: 3px 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--mint);
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.betterwe-video-entry:hover, .betterwe-video-entry:focus-visible { color: #efffff; }
 .reference-viewer button { min-height: 38px; padding: 4px 10px; border: 1px solid #8499a7; border-radius: 5px; background: #1b232d; color: inherit; font: inherit; cursor: pointer; }
 .reference-viewer button:disabled { opacity: .45; cursor: default; }
 
