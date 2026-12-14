@@ -108,7 +108,7 @@
 
   const mastheads = {
     betterwe: ['.screen-one .board > header', null, 'h1 span'],
-    oto: ['.screen-one header', null],
+    oto: ['.screen-one header', null, '.screen-one .story h1 em'],
     remomo: ['.board > header', '.role'],
     merchandise: ['.board > header', 'p'],
     tango: ['#one > header', ':scope > span:last-child', 'b'],
@@ -151,14 +151,26 @@
   const trigger = document.createElement('button');
   trigger.type = 'button';
   trigger.className = 'case-credit-trigger';
-  trigger.textContent = originalLabel.includes(ability) ? '项目资料' : ability;
+  const label = document.createTextNode(originalLabel.includes(ability) ? '项目资料' : ability);
+  // Reuse the handwritten outline around JOYE on the profile page.
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const circle = document.createElementNS(svgNS, 'svg');
+  circle.setAttribute('viewBox', '0 0 220 100');
+  circle.setAttribute('preserveAspectRatio', 'none');
+  circle.setAttribute('aria-hidden', 'true');
+  const stroke = document.createElementNS(svgNS, 'path');
+  stroke.setAttribute('d', 'M211 23C171 1 57-2 13 25-23 49 9 92 97 91c78 0 137-23 114-54C192 9 72 6 24 19');
+  circle.append(stroke);
+  trigger.append(label, circle);
   trigger.setAttribute('aria-label', ability + ' · 查看项目资料');
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.setAttribute('aria-controls', 'case-credit-dialog');
   if (!rightSelector) {
     masthead.classList.add('case-credit-masthead');
   }
-  const accent = accentSelector ? masthead.querySelector(accentSelector) : slot;
+  const accent = accentSelector
+    ? masthead.querySelector(accentSelector) || document.querySelector(accentSelector)
+    : slot;
   const inheritedStyle = getComputedStyle(slot);
   const accentColor = getComputedStyle(accent || slot).color;
   trigger.style.color = accentColor;

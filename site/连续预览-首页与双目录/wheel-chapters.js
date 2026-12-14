@@ -74,6 +74,12 @@
   e.preventDefault();e.stopImmediatePropagation();go(next);
  }
  document.addEventListener('wheel',wheel,{capture:true,passive:false});
- addEventListener('pagehide',()=>{movement?.kill();document.removeEventListener('wheel',wheel,true)});
+ addEventListener('pagehide',event=>{
+  movement?.kill();
+  movement=null;
+  lockedUntil=0;
+  lastInput=-Infinity;
+  if(!event.persisted)document.removeEventListener('wheel',wheel,true);
+ });
  window.WheelChapters={points,isDiscrete:discrete,go,isTurning:()=>!!movement};
 })();

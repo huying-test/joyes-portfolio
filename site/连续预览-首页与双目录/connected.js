@@ -10,6 +10,7 @@ if(gsap&&ScrollTrigger&&!document.body.classList.contains('profile-only')){
  const media=gsap.matchMedia();
  media.add('(min-width: 701px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)',()=>{
   catalog.classList.add('is-switching');
+  document.documentElement.classList.add('catalog-pinned');
   gsap.set(experience,{autoAlpha:1,y:0,scale:1});
   gsap.set(abilities,{autoAlpha:0,y:30,scale:1.01});
   const setActive=()=>{
@@ -20,17 +21,19 @@ if(gsap&&ScrollTrigger&&!document.body.classList.contains('profile-only')){
    abilities.setAttribute('aria-hidden',String(!second));
   };
   switcher=gsap.timeline({scrollTrigger:{
-   id:'directory-switch',trigger:catalog,start:'top top',end:'bottom bottom',
-   scrub:.55,invalidateOnRefresh:true
+   id:'directory-switch',trigger:catalog,
+   start:()=>catalog.offsetTop,
+   end:()=>catalog.offsetTop+catalog.offsetHeight-window.innerHeight,
+   scrub:true,invalidateOnRefresh:true
   },onUpdate:setActive});
   switcher.to({},{duration:.18})
    .to(experience,{autoAlpha:0,y:-30,scale:.99,duration:.38,ease:'power1.inOut'},.18)
    .to(abilities,{autoAlpha:1,y:0,scale:1,duration:.44,ease:'power1.inOut'},.42)
    .to({},{duration:.16});
   setActive();
-  const goTo=(hash,updateHistory=true)=>{
+  const goTo=(hash,updateHistory=true,behavior='smooth')=>{
    const trigger=switcher.scrollTrigger;
-   window.scrollTo({top:hash==='#abilities'?trigger.end:trigger.start,behavior:'smooth'});
+   window.scrollTo({top:hash==='#abilities'?trigger.end:trigger.start,behavior});
    if(updateHistory)history.pushState(null,'',hash);
   };
   const navigate=e=>{
@@ -41,12 +44,20 @@ if(gsap&&ScrollTrigger&&!document.body.classList.contains('profile-only')){
   const onHash=()=>{if(['#experience','#abilities'].includes(location.hash))goTo(location.hash,false)};
   document.addEventListener('click',navigate);
   addEventListener('hashchange',onHash);
-  document.fonts.ready.then(()=>{ScrollTrigger.refresh();if(['#experience','#abilities'].includes(location.hash))onHash()});
+  const restoreInitialChapter=()=>document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+   if(!switcher||!['#experience','#abilities'].includes(location.hash))return;
+   goTo(location.hash,false,'instant');
+   ScrollTrigger.update();
+  }));
+  if(document.readyState==='complete')restoreInitialChapter();
+  else addEventListener('load',restoreInitialChapter,{once:true});
   return ()=>{
    document.removeEventListener('click',navigate);removeEventListener('hashchange',onHash);
+   removeEventListener('load',restoreInitialChapter);
    catalog.classList.remove('is-switching');switcher=null;
+   document.documentElement.classList.remove('catalog-pinned');
    for(const page of [experience,abilities]){page.inert=false;page.removeAttribute('aria-hidden')}
   };
  });
- addEventListener('pagehide',()=>media.revert(),{once:true});
+ addEventListener('pagehide',event=>{if(!event.persisted)media.revert()});
 }

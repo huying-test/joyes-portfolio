@@ -14,6 +14,7 @@
 .opening-stage[data-phase="transition"] .home-hand-title,.opening-stage[data-phase="secondary"] .home-hand-title{opacity:0;visibility:hidden}
 @media(max-width:650px){.home-hand-title{font-size:7vw;left:5%;bottom:13%}.home-identity-name{font-size:15px}.home-identity-name:after{height:2px;margin-top:3px}.folio-word svg{stroke-width:5}}
 .catalog-stage{position:relative}
+html.catalog-pinned{overflow-anchor:none}
 @scope (.catalog){
  :scope.is-switching{height:195svh}
  :scope.is-switching .catalog-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#030508}
