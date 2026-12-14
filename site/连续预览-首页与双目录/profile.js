@@ -2,6 +2,20 @@
  const about=document.querySelector('#about');if(!about)return;
  const params=new URLSearchParams(location.search);
  if(params.get('view')==='about')document.body.classList.add('profile-only');
+ const loadPortrait=()=>{
+  about.querySelectorAll('[data-portrait-src]').forEach(image=>{
+   image.src=image.dataset.portraitSrc;
+   delete image.dataset.portraitSrc;
+  });
+ };
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   observer.disconnect();
+   loadPortrait();
+  },{rootMargin:'160px'});
+  observer.observe(about.querySelector('.portrait-stage'));
+ }else loadPortrait();
  const contactDialog=about.querySelector('#profile-contact-dialog');
  let previousOverflow='',opener;
  document.querySelectorAll('[aria-controls="profile-contact-dialog"]').forEach(button=>button.addEventListener('click',()=>{
