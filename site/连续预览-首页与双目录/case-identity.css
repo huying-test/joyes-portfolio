@@ -1,93 +1,111 @@
-.case-identity {
-  --credit-accent: #62c8ff;
-  position: absolute;
-  z-index: 20;
-  inset: clamp(24px, 4vh, 48px) 3.2vw auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "title ability" "details ability";
-  justify-items: start;
-  align-items: start;
-  column-gap: 25px;
-  row-gap: 5px;
-  color: #f3f6fb;
-  font-family: Arial, "Microsoft YaHei", sans-serif;
-  text-shadow: 0 1px 2px #090e16, 0 1px 6px #090e16b3;
-  pointer-events: none;
-}
-.case-identity[data-capability="brand"] { --credit-accent: #ff8bcd; }
-.case-identity[data-capability="marketing"] { --credit-accent: #52dbcb; }
-.case-identity[data-capability="account"] { --credit-accent: #f2dc79; }
-.case-identity[data-capability="creator"] { --credit-accent: #ffa388; }
-.case-identity .case-identity-title {
-  grid-area: title;
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.25;
-  font-weight: 700;
-  font-family: inherit;
-  color: inherit;
-  letter-spacing: -.02em;
-  padding: 5px 9px;
-}
-.case-identity-details {
-  grid-area: details;
+/* Project credits follow the typography and colour of each existing masthead. */
+.case-credit-masthead {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 17px;
-  margin: 0;
-  max-width: min(620px, 100%);
-  padding: 5px 9px;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.case-identity-details > div {
-  display: flex;
+  justify-content: space-between;
   align-items: baseline;
-  gap: 6px;
-}
-.case-identity-details dt { flex: none; color: #d3dfeb; }
-.case-identity-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.case-identity-ability {
-  grid-area: ability;
-  align-self: start;
-  margin: 6px 7px 0 0;
-  padding: 3px 12px;
-  position: relative;
-  color: var(--credit-accent);
-  font-size: 19px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.case-identity-ability::before,
-.case-identity-ability::after {
-  content: "";
-  position: absolute;
-  inset: -2px -4px;
-  border: 1px solid currentColor;
-  border-radius: 51% 47% 49% 43%;
-  transform: rotate(-5deg);
-  pointer-events: none;
-}
-.case-identity-ability::after {
-  inset: -4px -5px -2px;
-  border-right-color: transparent;
-  opacity: .5;
-  transform: rotate(5deg);
-}
-@media (max-width: 700px) {
-  .case-identity {
-    inset: 32px 4vw auto;
-    grid-template-areas: "title ability" "details details";
-    gap: 6px;
-  }
-  .case-identity .case-identity-title { font-size: 16px; }
-  .case-identity-ability { margin: 2px 4px 0 0; padding: 2px 4px; font-size: 13px; }
-  .case-identity-details { font-size: 12px; gap: 3px 10px; }
+  column-gap: .8em;
 }
 
-/* The overview credits replace the duplicate labels in this cover. */
-.case-identity-betterwe .screen-one .board > header,
-.case-identity-betterwe .screen-one .board > .role {
-  visibility: hidden;
+@media (min-width: 801px) {
+  .screen-one .board > header.case-credit-masthead,
+  .screen-one header.case-credit-masthead {
+    right: 80px;
+  }
+}
+
+button.case-credit-trigger {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: .24em;
+}
+
+button.case-credit-trigger-inline {
+  margin-inline-start: .7em;
+}
+
+button.case-credit-trigger-standalone {
+  margin-inline-start: auto;
+  flex: none;
+}
+
+button.case-credit-trigger:hover {
+  text-decoration-style: solid;
+}
+
+button.case-credit-trigger:focus-visible,
+.case-credit-dialog button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: .24em;
+}
+
+.case-credit-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(33rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 1.35rem;
+  border: 1px solid color-mix(in srgb, var(--case-credit-accent) 45%, transparent);
+  border-radius: .55rem;
+  background: #182028;
+  color: #f3f5f7;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow: auto;
+}
+
+.case-credit-dialog::backdrop {
+  background: #10131870;
+}
+
+.case-credit-dialog > form {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.case-credit-dialog button {
+  padding: .2em .55em;
+  border: 1px solid #ffffff50;
+  border-radius: .25rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+#case-credit-title {
+  margin: 0 0 .8em;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.case-credit-dialog dl {
+  display: grid;
+  gap: .6em;
+  margin: 0;
+}
+
+.case-credit-dialog dl > div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: .5em;
+}
+
+.case-credit-dialog dt {
+  color: #bdc9d3;
+}
+
+.case-credit-dialog dd {
+  margin: 0;
 }

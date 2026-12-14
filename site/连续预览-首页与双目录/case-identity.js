@@ -106,6 +106,28 @@
     creator: '达人合作'
   };
 
+  const mastheads = {
+    betterwe: ['.screen-one .board > header', null, 'h1 span'],
+    oto: ['.screen-one header', null],
+    remomo: ['.board > header', '.role'],
+    merchandise: ['.board > header', 'p'],
+    tango: ['#one > header', ':scope > span:last-child', 'b'],
+    ocean4plus: ['#one .board > header', ':scope > span:last-child'],
+    zhanqingyun: ['.panel.intro .top', '.meta', '.accent'],
+    'user-growth': ['.reference-activity .web-project-masthead', '.web-project-phase'],
+    neo: ['#one > header', ':scope > span:last-child', 'h1 span'],
+    longform: ['.stage header', '.header-label'],
+    fonts: ['.hero header', '.section-name'],
+    xiaohongshu: ['.site-header', '.platform'],
+    wechat: ['.masthead', '.platform'],
+    double11: ['.kol-overview-header .web-project-masthead', '.web-project-phase'],
+    'fashion-week': ['.cover > header', '.phase'],
+    'spring-summer': ['.hero .masthead', ':scope > span:last-child'],
+    'holiday-content': ['.reference-shoot .web-project-masthead', '.web-project-phase'],
+    'social-accounts': ['.page > header', ':scope > span:last-child'],
+    'creator-partnerships': ['.creator-overview .web-project-masthead', '.web-project-phase']
+  };
+
   function addDetail(list, label, value) {
     const detail = document.createElement('div');
     const term = document.createElement('dt');
@@ -119,25 +141,61 @@
   const project = document.currentScript.dataset.project;
   const key = project?.replace(/^(skg|ireader|lingmeichen)-/, '');
   const credit = credits[key];
-  if (!credit) return;
+  const [mastheadSelector, rightSelector, accentSelector] = mastheads[key] ?? [];
+  const masthead = mastheadSelector && document.querySelector(mastheadSelector);
+  const slot = rightSelector ? masthead?.querySelector(rightSelector) : masthead;
+  if (!credit || !slot) return;
 
-    const header = document.createElement('div');
-    header.className = 'case-identity';
-    header.dataset.capability = credit.ability;
-    const name = document.createElement('p');
-    name.className = 'case-identity-title';
-    name.textContent = credit.title;
-    const details = document.createElement('dl');
-    details.className = 'case-identity-details';
-    addDetail(details, '平台 / 渠道', credit.channels);
-    addDetail(details, '时间', credit.time);
-    addDetail(details, '我的角色', credit.role);
-    addDetail(details, '负责板块', credit.scope);
-    const ability = document.createElement('span');
-    ability.className = 'case-identity-ability';
-    ability.textContent = abilities[credit.ability];
-    ability.setAttribute('aria-label', '项目能力：' + ability.textContent);
-    header.append(name, details, ability);
-    document.body.classList.add('case-identity-' + key);
-    document.body.append(header);
+  const ability = abilities[credit.ability];
+  const originalLabel = slot.textContent.trim().replaceAll('账号', '帐号');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'case-credit-trigger';
+  trigger.textContent = originalLabel.includes(ability) ? '项目资料' : ability;
+  trigger.setAttribute('aria-label', ability + ' · 查看项目资料');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'case-credit-dialog');
+  if (!rightSelector) {
+    masthead.classList.add('case-credit-masthead');
+  }
+  const accent = accentSelector ? masthead.querySelector(accentSelector) : slot;
+  const inheritedStyle = getComputedStyle(slot);
+  const accentColor = getComputedStyle(accent || slot).color;
+  trigger.style.color = accentColor;
+  const placeTrigger = () => {
+    const parent = rightSelector && getComputedStyle(slot).display === 'none'
+      ? masthead
+      : slot;
+    if (trigger.parentElement === parent) return;
+    trigger.classList.toggle('case-credit-trigger-inline', Boolean(rightSelector && parent === slot));
+    trigger.classList.toggle('case-credit-trigger-standalone', Boolean(rightSelector && parent === masthead));
+    parent.append(trigger);
+  };
+  placeTrigger();
+  if (rightSelector) addEventListener('resize', placeTrigger, { passive: true });
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'case-credit-dialog';
+  dialog.className = 'case-credit-dialog';
+  dialog.style.fontFamily = inheritedStyle.fontFamily;
+  dialog.style.setProperty('--case-credit-accent', accentColor);
+  dialog.setAttribute('aria-labelledby', 'case-credit-title');
+  const form = document.createElement('form');
+  form.method = 'dialog';
+  const close = document.createElement('button');
+  close.type = 'submit';
+  close.textContent = '关闭';
+  close.autofocus = true;
+  form.append(close);
+  const name = document.createElement('p');
+  name.id = 'case-credit-title';
+  name.textContent = credit.title;
+  const details = document.createElement('dl');
+  addDetail(details, '平台 / 渠道', credit.channels);
+  addDetail(details, '时间', credit.time);
+  addDetail(details, '我的角色', credit.role);
+  addDetail(details, '负责板块', credit.scope);
+  dialog.append(form, name, details);
+  document.body.append(dialog);
+  trigger.addEventListener('click', () => dialog.showModal());
 })();
