@@ -40,11 +40,6 @@
   try{await navigator.clipboard.writeText(value);status.textContent=label+'已复制。';}
   catch{const input=document.createElement('textarea');input.value=value;input.style.cssText='position:fixed;left:-10000px;top:0';contactDialog.append(input);input.select();const copied=document.execCommand('copy');input.remove();status.textContent=copied?label+'已复制。':label+'：'+value;}
  }));
- const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(window.gsap&&window.ScrollTrigger&&!reduced&&params.get('view')!=='about'){
-  gsap.registerPlugin(ScrollTrigger);
-  gsap.fromTo(about,{'--profile-bg':'#650510','--profile-ink':'#fbf0ed','--profile-muted':'#e2c9cd'},{'--profile-bg':'#171b22','--profile-ink':'#f5f2f4','--profile-muted':'#c2c7d0',ease:'none',scrollTrigger:{id:'profile-exit',trigger:about,start:'center top',end:'bottom top',scrub:true}});
- }
  const reveal=()=>{if(location.hash==='#about'||location.hash==='#secondary'){requestAnimationFrame(()=>about.scrollIntoView({behavior:'instant',block:'start'}));}};
  document.fonts.ready.then(()=>{window.ScrollTrigger?.refresh();reveal();});
 })();
