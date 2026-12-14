@@ -116,15 +116,15 @@
     list.append(detail);
   }
 
-  window.createCaseIdentity = item => {
-    const key = item.id.replace(/^(skg|ireader|lingmeichen)-/, '');
-    const credit = credits[key] ?? credits[item.id];
-    if (!credit) return null;
+  const project = document.currentScript.dataset.project;
+  const key = project?.replace(/^(skg|ireader|lingmeichen)-/, '');
+  const credit = credits[key];
+  if (!credit) return;
 
-    const header = document.createElement('header');
+    const header = document.createElement('div');
     header.className = 'case-identity';
     header.dataset.capability = credit.ability;
-    const name = document.createElement('h1');
+    const name = document.createElement('p');
     name.className = 'case-identity-title';
     name.textContent = credit.title;
     const details = document.createElement('dl');
@@ -138,6 +138,6 @@
     ability.textContent = abilities[credit.ability];
     ability.setAttribute('aria-label', '项目能力：' + ability.textContent);
     header.append(name, details, ability);
-    return header;
-  };
+    document.body.classList.add('case-identity-' + key);
+    document.body.append(header);
 })();

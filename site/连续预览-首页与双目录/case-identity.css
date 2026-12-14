@@ -1,29 +1,19 @@
-body.case-open .case-view.has-case-identity {
-  grid-template-rows: auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: 8px;
-}
-.case-viewport {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 0;
-  min-width: 0;
-}
 .case-identity {
   --credit-accent: #62c8ff;
+  position: absolute;
+  z-index: 20;
+  inset: clamp(24px, 4vh, 48px) 3.2vw auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "title ability" "details ability";
+  justify-items: start;
   align-items: start;
   column-gap: 25px;
   row-gap: 5px;
-  width: 100%;
-  padding: 9px 18px 11px;
   color: #f3f6fb;
-  background: #101822;
-  border-block: 1px solid #a9c5e32b;
-  font-family: NeonSans, "Microsoft YaHei", sans-serif;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  text-shadow: 0 1px 6px #090e16;
+  pointer-events: none;
 }
 .case-identity[data-capability="brand"] { --credit-accent: #ff8bcd; }
 .case-identity[data-capability="marketing"] { --credit-accent: #52dbcb; }
@@ -38,6 +28,9 @@ body.case-open .case-view.has-case-identity {
   font-family: inherit;
   color: inherit;
   letter-spacing: -.02em;
+  background: #101822e0;
+  padding: 5px 9px;
+  border-radius: 4px;
 }
 .case-identity-details {
   grid-area: details;
@@ -45,6 +38,10 @@ body.case-open .case-view.has-case-identity {
   flex-wrap: wrap;
   gap: 4px 17px;
   margin: 0;
+  max-width: min(620px, 100%);
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: #101822e0;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -65,6 +62,8 @@ body.case-open .case-view.has-case-identity {
   font-size: 19px;
   font-weight: 700;
   white-space: nowrap;
+  background: #101822e0;
+  border-radius: 50%;
 }
 .case-identity-ability::before,
 .case-identity-ability::after {
@@ -84,11 +83,17 @@ body.case-open .case-view.has-case-identity {
 }
 @media (max-width: 700px) {
   .case-identity {
+    inset: 32px 4vw auto;
     grid-template-areas: "title ability" "details details";
-    padding: 8px 9px;
     gap: 6px;
   }
   .case-identity .case-identity-title { font-size: 16px; }
   .case-identity-ability { margin: 2px 4px 0 0; padding: 2px 4px; font-size: 13px; }
   .case-identity-details { font-size: 12px; gap: 3px 10px; }
+}
+
+/* The overview credits replace the duplicate labels in this cover. */
+.case-identity-betterwe .screen-one .board > header,
+.case-identity-betterwe .screen-one .board > .role {
+  visibility: hidden;
 }
